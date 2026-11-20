@@ -4,27 +4,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Experiencia de Aprendizaje - Enfoque STEAM</title>
+    <!-- Tailwind CSS para estilos modernos y responsivos -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans (títulos) e Inter (lectura limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Estilos adicionales para simular tamaño A4 y optimizar para impresión */
+        /* Configuración general de tipografía y fondo de pantalla */
         body {
-            background-color: #f3f4f6; /* bg-gray-100 */
-            font-family: Arial, sans-serif;
-            font-size: 11pt;
-            text-align: justify;
-            color: #000;
+            background-color: #e2e8f0; /* Fondo neutro elegante para resaltar la hoja A4 */
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.5;
+            color: #1e293b;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
+
+        h1, h2, h3, th {
+            font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif;
+        }
+
+        /* Contenedor principal simulando hoja A4 */
         .a4-container {
             width: 210mm;
             min-height: 297mm;
-            padding: 20mm;
-            margin: 2rem auto;
-            background: white;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 18mm 18mm 20mm 18mm;
+            margin: 2rem auto 3rem auto;
+            background: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.15), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+            border-top: 6px solid #0e7490; /* Acento superior sobrio */
         }
+
+        /* Estilo uniforme para encabezados de sección */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #0f172a;
+            border-left: 4px solid #0e7490;
+            padding-left: 0.75rem;
+            padding-top: 0.15rem;
+            padding-bottom: 0.15rem;
+            margin-bottom: 0.85rem;
+            background: linear-gradient(90deg, #f0f9ff 0%, rgba(255, 255, 255, 0) 85%);
+        }
+
+        /* Tablas académicas estilizadas */
+        .academic-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #cbd5e1;
+        }
+
+        .academic-table thead tr {
+            background-color: #0f3d56;
+            color: #ffffff;
+        }
+
+        .academic-table th {
+            border: 1px solid #0c3145;
+            padding: 0.6rem 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .academic-table td {
+            border: 1px solid #cbd5e1;
+            padding: 0.65rem 0.7rem;
+            vertical-align: top;
+        }
+
+        .academic-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Reglas específicas para impresión y exportación a PDF */
         @media print {
+            @page {
+                size: A4;
+                margin: 14mm;
+            }
             body {
-                background-color: white;
+                background: #ffffff;
+                background-image: none;
             }
             .a4-container {
                 width: 100%;
@@ -32,326 +102,379 @@
                 margin: 0;
                 padding: 0;
                 box-shadow: none;
+                border-radius: 0;
+                border-top: none;
             }
-        }
-        .fill-space {
-            min-height: 1.5rem;
-            border-bottom: 1px dotted #9ca3af;
-            flex-grow: 1;
-            margin-left: 0.5rem;
-        }
-        .text-block-space {
-            min-height: 4rem;
-            width: 100%;
-            margin-top: 0.5rem;
+            .no-print {
+                display: none !important;
+            }
+            .break-before-page {
+                page-break-before: always;
+                break-before: page;
+            }
+            tr {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
         }
     </style>
 </head>
 <body class="antialiased">
 
+    <!-- Barra flotante de acción (solo visible en pantalla, se oculta al imprimir) -->
+    
+
     <div class="a4-container">
-        <!-- Título principal -->
-        <h1 class="text-xl font-bold text-center mb-2 uppercase underline decoration-2 underline-offset-4">Experiencia de Aprendizaje (Enfoque STEAM)</h1>
-        <h2 class="text-lg font-bold text-center mb-8">“Indagamos y diseñamos un filtro de agua casero para cuidar nuestro recurso hídrico”</h2>
+        <!-- Encabezado y Título principal -->
+        <header class="text-center pb-5 mb-7 border-b-2 border-slate-200">
+            <h1 class="text-xl font-extrabold uppercase tracking-wide text-[#0f3d56] mb-2">
+                Experiencia de Aprendizaje (Enfoque STEAM)
+            </h1>
+            <div class="w-20 h-1 bg-[#0e7490] mx-auto rounded-full mb-3"></div>
+            <h2 class="text-base font-bold text-slate-700 leading-snug max-w-2xl mx-auto">
+                “Indagamos y diseñamos un filtro de agua casero para cuidar nuestro recurso hídrico”
+            </h2>
+        </header>
 
         <!-- 1. DATOS INFORMATIVOS -->
         <section class="mb-6">
-            <h2 class="font-bold text-lg mb-3 uppercase">1. Datos Informativos</h2>
-            <ul class="list-disc pl-5 space-y-1">
-                <li><span class="font-bold">Institución Educativa:</span> I.E.P. "Cristo Te Ama"</li>
-                <li><span class="font-bold">Grado y Sección:</span> 4.° Grado de Primaria</li>
-                <li><span class="font-bold">Áreas Articuladas:</span> Ciencia y Tecnología (eje central), Matemática y Arte y Cultura</li>
-                <li><span class="font-bold">Duración:</span> 90 minutos</li>
-                <li>
-                    <span class="font-bold">Docentes (Equipo):</span>
-                    <ul class="list-disc ml-6 mt-1">
-                        <li>Callupe Llallico, Aaron Sixto</li>
-                        <li>Espinoza Soto Rocio Grace</li>
-                        <li>Inga Moreno, Estefany Yeraldin</li>
-                        <li>Sánchez Verastegui, Ruth Ester</li>
-                    </ul>
-                </li>
-                <li><span class="font-bold">Fecha:</span> 19 de noviembre de 2026</li>
-            </ul>
+            <h2 class="section-title">1. Datos Informativos</h2>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-5 py-4">
+                <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800 marker:text-[#0e7490]">
+                    <li><span class="font-bold text-slate-900">Institución Educativa:</span> I.E.P. "Cristo Te Ama"</li>
+                    <li><span class="font-bold text-slate-900">Grado y Sección:</span> 4.° Grado de Primaria</li>
+                    <li><span class="font-bold text-slate-900">Áreas Articuladas:</span> Ciencia y Tecnología (eje central), Matemática y Arte y Cultura</li>
+                    <li><span class="font-bold text-slate-900">Duración:</span> 90 minutos</li>
+                    <li>
+                        <span class="font-bold text-slate-900">Docentes (Equipo):</span>
+                        <ul class="list-disc ml-6 mt-1 space-y-0.5 marker:text-slate-400">
+                            <li>Callupe Llallico, Aaron Sixto</li>
+                            <li>Espinoza Soto, Rocio Grace</li>
+                            <li>Inga Moreno, Estefany Yeraldin</li>
+                            <li>Sánchez Verastegui, Ruth Ester</li>
+                        </ul>
+                    </li>
+                    <li><span class="font-bold text-slate-900">Fecha:</span> 19 de noviembre de 2026</li>
+                </ul>
+            </div>
         </section>
 
         <!-- 2. PROPÓSITO DE APRENDIZAJE -->
         <section class="mb-6">
-            <h2 class="font-bold text-lg uppercase mb-2">2. Propósito de Aprendizaje</h2>
-            <table class="w-full border-collapse border border-gray-800 text-sm mt-2">
-                <thead>
-                    <tr class="bg-gray-100">
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/3">¿Qué?</th>
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/3">¿Cómo?</th>
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/3">¿Para qué?</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="border border-gray-800 p-2 align-top">Indagar sobre la turbidez y filtración del agua, y diseñar un prototipo de filtro casero aplicando el enfoque STEAM.</td>
-                        <td class="border border-gray-800 p-2 align-top text-center">Mediante la formulación de hipótesis, la experimentación con materiales porosos, el registro matemático de datos y el diseño creativo de un prototipo e infografía.</td>
-                        <td class="border border-gray-800 p-2 align-top text-center">Para proponer soluciones tecnológicas sostenibles que promuevan la reutilización y el cuidado responsable del agua en la escuela y la comunidad.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <h2 class="section-title">2. Propósito de Aprendizaje</h2>
+            <div class="rounded-lg overflow-hidden border border-slate-300">
+                <table class="academic-table text-sm border-none">
+                    <thead>
+                        <tr>
+                            <th class="uppercase text-center w-1/3">¿Qué?</th>
+                            <th class="uppercase text-center w-1/3">¿Cómo?</th>
+                            <th class="uppercase text-center w-1/3">¿Para qué?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-justify">Indagar sobre la turbidez y filtración del agua, y diseñar un prototipo de filtro casero aplicando el enfoque STEAM.</td>
+                            <td class="text-center">Mediante la formulación de hipótesis, la experimentación con materiales porosos, el registro matemático de datos y el diseño creativo de un prototipo e infografía.</td>
+                            <td class="text-center">Para proponer soluciones tecnológicas sostenibles que promuevan la reutilización y el cuidado responsable del agua en la escuela y la comunidad.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- 3. SITUACIÓN SIGNIFICATIVA -->
         <section class="mb-6">
-            <h2 class="font-bold text-lg uppercase mb-2">3. Situación Significativa</h2>
-            <p class="mb-2">En la localidad y en los patios de la I.E.P. "Cristo Te Ama", los estudiantes de 4.° grado han observado que, durante las temporadas de lluvia o al realizar la limpieza de los espacios escolares, gran cantidad de agua se ensucia con tierra, hojas y residuos sólidos, desperdiciándose sin ser aprovechada para el riego de las áreas verdes y jardines del colegio. Esta situación despierta la preocupación de los niños sobre la contaminación y el uso responsable del agua en su entorno.</p>
-            <p class="mb-2">Frente a esta problemática real de su contexto, los estudiantes asumen el rol de pequeños científicos e ingenieros planteándose los siguientes retos de indagación:</p>
-            <ul class="list-disc pl-5 space-y-1">
-                <li>¿Qué materiales naturales y reciclados permiten retener mejor las impurezas y reducir la turbidez del agua sucia?</li>
-                <li>¿Cómo podemos diseñar, construir y poner a prueba un filtro de agua casero que sea eficiente y funcional?</li>
-                <li>¿De qué manera podemos medir la eficacia de nuestro filtro y comunicar nuestros hallazgos creativamente a la comunidad educativa?</li>
-            </ul>
+            <h2 class="section-title">3. Situación Significativa</h2>
+            <div class="bg-[#f0f9ff]/60 border border-sky-200/80 border-l-4 border-l-[#0e7490] rounded-r-lg px-5 py-4 text-sm text-slate-800 space-y-2.5 text-justify">
+                <p>En la localidad y en los patios de la I.E.P. "Cristo Te Ama", los estudiantes de 4.° grado han observado que, durante las temporadas de lluvia o al realizar la limpieza de los espacios escolares, gran cantidad de agua se ensucia con tierra, hojas y residuos sólidos, desperdiciándose sin ser aprovechada para el riego de las áreas verdes y jardines del colegio. Esta situación despierta la preocupación de los niños sobre la contaminación y el uso responsable del agua en su entorno.</p>
+                <p class="font-medium text-slate-900">Frente a esta problemática real de su contexto, los estudiantes asumen el rol de pequeños científicos e ingenieros planteándose los siguientes retos de indagación:</p>
+                <ul class="list-disc pl-5 space-y-1.5 marker:text-[#0e7490]">
+                    <li>¿Qué materiales naturales y reciclados permiten retener mejor las impurezas y reducir la turbidez del agua sucia?</li>
+                    <li>¿Cómo podemos diseñar, construir y poner a prueba un filtro de agua casero que sea eficiente y funcional?</li>
+                    <li>¿De qué manera podemos medir la eficacia de nuestro filtro y comunicar nuestros hallazgos creativamente a la comunidad educativa?</li>
+                </ul>
+            </div>
         </section>
 
         <!-- 4. APRENDIZAJES ESPERADOS -->
         <section class="mb-6">
-            <h2 class="font-bold text-lg mb-2 uppercase">4. Áreas Curriculares y Aprendizajes Esperados (Articulación STEAM)</h2>
-            <table class="w-full border-collapse border border-gray-800 text-xs">
-                <thead>
-                    <tr class="bg-gray-100">
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/6">Área / Eje STEAM</th>
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/6">Competencia</th>
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/5">Capacidades</th>
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/4">Criterios de Evaluación</th>
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/5">Evidencias de Aprendizaje</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Ciencia -->
-                    <tr>
-                        <td class="border border-gray-800 p-2 text-center align-top font-bold">Ciencia y Tecnología<br><span class="font-normal text-gray-700">(S - Ciencia)</span></td>
-                        <td class="border border-gray-800 p-2 align-top">Indaga mediante métodos científicos para construir sus conocimientos.</td>
-                        <td class="border border-gray-800 p-2 align-top">
-                            <ul class="list-disc pl-3 space-y-1">
-                                <li>Problematiza situaciones para hacer indagación.</li>
-                                <li>Genera y registra datos e información.</li>
-                                <li>Analiza datos e información.</li>
-                            </ul>
-                        </td>
-                        <td class="border border-gray-800 p-2 align-top">
-                            <ul class="list-disc pl-3 space-y-1">
-                                <li>Formula preguntas de indagación e hipótesis sobre qué materiales filtran mejor las impurezas del agua.</li>
-                                <li>Compara la turbidez del agua antes y después de la filtración para elaborar conclusiones basadas en evidencia.</li>
-                            </ul>
-                        </td>
-                        <td class="border border-gray-800 p-2 align-top">Ficha de indagación científica con hipótesis, cuadro comparativo de observación y conclusiones.</td>
-                    </tr>
-                    <!-- Tecnología e Ingeniería -->
-                    <tr>
-                        <td class="border border-gray-800 p-2 text-center align-top font-bold">Ciencia y Tecnología<br><span class="font-normal text-gray-700">(T/E - Tecnología e Ingeniería)</span></td>
-                        <td class="border border-gray-800 p-2 align-top">Diseña y construye soluciones tecnológicas para resolver problemas de su entorno.</td>
-                        <td class="border border-gray-800 p-2 align-top">
-                            <ul class="list-disc pl-3 space-y-1">
-                                <li>Diseña la alternativa de solución tecnológica.</li>
-                                <li>Implementa y valida la alternativa de solución tecnológica.</li>
-                            </ul>
-                        </td>
-                        <td class="border border-gray-800 p-2 align-top">
-                            <ul class="list-disc pl-3 space-y-1">
-                                <li>Selecciona materiales reciclados y ordena adecuadamente las capas filtrantes en su diseño.</li>
-                                <li>Construye y prueba el funcionamiento del filtro casero, realizando ajustes si presenta fallas.</li>
-                            </ul>
-                        </td>
-                        <td class="border border-gray-800 p-2 align-top">Prototipo funcional del filtro de agua casero elaborado con materiales reciclados y naturales.</td>
-                    </tr>
-                    <!-- Matemática -->
-                    <tr>
-                        <td class="border border-gray-800 p-2 text-center align-top font-bold">Matemática<br><span class="font-normal text-gray-700">(M - Matemática)</span></td>
-                        <td class="border border-gray-800 p-2 align-top">Resuelve problemas de gestión de datos e incertidumbre.</td>
-                        <td class="border border-gray-800 p-2 align-top">
-                            <ul class="list-disc pl-3 space-y-1">
-                                <li>Representa datos con gráficos y medidas estadísticas.</li>
-                                <li>Comunica su comprensión de los conceptos estadísticos.</li>
-                            </ul>
-                        </td>
-                        <td class="border border-gray-800 p-2 align-top">
-                            <ul class="list-disc pl-3 space-y-1">
-                                <li>Mide y registra con precisión el volumen de agua (en ml) y el tiempo de filtración (en minutos/segundos) en una tabla de datos.</li>
-                                <li>Representa en un gráfico de barras el rendimiento de los distintos intentos de filtración.</li>
-                            </ul>
-                        </td>
-                        <td class="border border-gray-800 p-2 align-top">Tabla de registro cuantitativo (volumen y tiempo) y gráfico de barras simple.</td>
-                    </tr>
-                    <!-- Arte y Cultura -->
-                    <tr>
-                        <td class="border border-gray-800 p-2 text-center align-top font-bold">Arte y Cultura<br><span class="font-normal text-gray-700">(A - Arte)</span></td>
-                        <td class="border border-gray-800 p-2 align-top">Crea proyectos desde los lenguajes artísticos.</td>
-                        <td class="border border-gray-800 p-2 align-top">
-                            <ul class="list-disc pl-3 space-y-1">
-                                <li>Aplica procesos creativos.</li>
-                                <li>Evalúa y comunica sus procesos y proyectos.</li>
-                            </ul>
-                        </td>
-                        <td class="border border-gray-800 p-2 align-top">
-                            <ul class="list-disc pl-3 space-y-1">
-                                <li>Diseña un boceto visual claro del prototipo y elabora una infografía creativa sobre el cuidado del agua.</li>
-                            </ul>
-                        </td>
-                        <td class="border border-gray-800 p-2 align-top">Boceto ilustrado del filtro e infografía creativa para socializar el proyecto.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <h2 class="section-title">4. Áreas Curriculares y Aprendizajes Esperados (Articulación STEAM)</h2>
+            <div class="rounded-lg overflow-hidden border border-slate-300">
+                <table class="academic-table text-xs border-none">
+                    <thead>
+                        <tr>
+                            <th class="uppercase text-center w-1/6">Área / Eje STEAM</th>
+                            <th class="uppercase text-center w-1/6">Competencia</th>
+                            <th class="uppercase text-center w-1/5">Capacidades</th>
+                            <th class="uppercase text-center w-1/4">Criterios de Evaluación</th>
+                            <th class="uppercase text-center w-1/5">Evidencias de Aprendizaje</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Ciencia -->
+                        <tr>
+                            <td class="text-center font-bold text-[#0f3d56]">
+                                Ciencia y Tecnología<br>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200">(S - Ciencia)</span>
+                            </td>
+                            <td class="text-left">Indaga mediante métodos científicos para construir sus conocimientos.</td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Problematiza situaciones para hacer indagación.</li>
+                                    <li>Genera y registra datos e información.</li>
+                                    <li>Analiza datos e información.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Formula preguntas de indagación e hipótesis sobre qué materiales filtran mejor las impurezas del agua.</li>
+                                    <li>Compara la turbidez del agua antes y después de la filtración para elaborar conclusiones basadas en evidencia.</li>
+                                </ul>
+                            </td>
+                            <td>Ficha de indagación científica con hipótesis, cuadro comparativo de observación y conclusiones.</td>
+                        </tr>
+                        <!-- Tecnología e Ingeniería -->
+                        <tr>
+                            <td class="text-center font-bold text-[#0f3d56]">
+                                Ciencia y Tecnología<br>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-800 border border-sky-200">(T/E - Tecnología e Ingeniería)</span>
+                            </td>
+                            <td class="text-left">Diseña y construye soluciones tecnológicas para resolver problemas de su entorno.</td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Diseña la alternativa de solución tecnológica.</li>
+                                    <li>Implementa y valida la alternativa de solución tecnológica.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Selecciona materiales reciclados y ordena adecuadamente las capas filtrantes en su diseño.</li>
+                                    <li>Construye y prueba el funcionamiento del filtro casero, realizando ajustes si presenta fallas.</li>
+                                </ul>
+                            </td>
+                            <td>Prototipo funcional del filtro de agua casero elaborado con materiales reciclados y naturales.</td>
+                        </tr>
+                        <!-- Matemática -->
+                        <tr>
+                            <td class="text-center font-bold text-[#0f3d56]">
+                                Matemática<br>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">(M - Matemática)</span>
+                            </td>
+                            <td class="text-left">Resuelve problemas de gestión de datos e incertidumbre.</td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Representa datos con gráficos y medidas estadísticas.</li>
+                                    <li>Comunica su comprensión de los conceptos estadísticos.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Mide y registra con precisión el volumen de agua (en ml) y el tiempo de filtración (en minutos/segundos) en una tabla de datos.</li>
+                                    <li>Representa en un gráfico de barras el rendimiento de los distintos intentos de filtración.</li>
+                                </ul>
+                            </td>
+                            <td>Tabla de registro cuantitativo (volumen y tiempo) y gráfico de barras simple.</td>
+                        </tr>
+                        <!-- Arte y Cultura -->
+                        <tr>
+                            <td class="text-center font-bold text-[#0f3d56]">
+                                Arte y Cultura<br>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-50 text-teal-800 border border-teal-200">(A - Arte)</span>
+                            </td>
+                            <td class="text-left">Crea proyectos desde los lenguajes artísticos.</td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Aplica procesos creativos.</li>
+                                    <li>Evalúa y comunica sus procesos y proyectos.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Diseña un boceto visual claro del prototipo y elabora una infografía creativa sobre el cuidado del agua.</li>
+                                </ul>
+                            </td>
+                            <td>Boceto ilustrado del filtro e infografía creativa para socializar el proyecto.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- 5. ENFOQUES TRANSVERSALES -->
         <section class="mb-6">
-            <h2 class="font-bold text-lg mb-2 uppercase">5. Enfoques Transversales</h2>
-            <table class="w-full border-collapse border border-gray-800 text-sm">
-                <thead>
-                    <tr class="bg-gray-100">
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/4">Enfoque Transversal</th>
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/4">Valores</th>
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/2">Actitudes o Acciones Observables</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="border border-gray-800 p-2 font-bold text-center align-middle">Enfoque Ambiental</td>
-                        <td class="border border-gray-800 p-2 text-center align-middle">Solidaridad planetaria y equidad intergeneracional</td>
-                        <td class="border border-gray-800 p-2 align-top">Docentes y estudiantes plantean soluciones tecnológicas en relación con la realidad ambiental de su escuela, promoviendo el reciclaje y el cuidado responsable del agua para el riego de áreas verdes.</td>
-                    </tr>
-                    <tr>
-                        <td class="border border-gray-800 p-2 font-bold text-center align-middle">Enfoque Orientación al Bien Común</td>
-                        <td class="border border-gray-800 p-2 text-center align-middle">Responsabilidad y Empatía</td>
-                        <td class="border border-gray-800 p-2 align-top">Los estudiantes colaboran equitativamente en equipo durante la experimentación, comparten materiales y asumen compromisos para proteger un recurso vital que beneficia a toda la comunidad educativa.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <h2 class="section-title">5. Enfoques Transversales</h2>
+            <div class="rounded-lg overflow-hidden border border-slate-300">
+                <table class="academic-table text-sm border-none">
+                    <thead>
+                        <tr>
+                            <th class="uppercase text-center w-1/4">Enfoque Transversal</th>
+                            <th class="uppercase text-center w-1/4">Valores</th>
+                            <th class="uppercase text-center w-1/2">Actitudes o Acciones Observables</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold text-center !align-middle text-[#0f3d56]">Enfoque Ambiental</td>
+                            <td class="text-center !align-middle font-medium text-slate-700">Solidaridad planetaria y equidad intergeneracional</td>
+                            <td class="text-justify">Docentes y estudiantes plantean soluciones tecnológicas en relación con la realidad ambiental de su escuela, promoviendo el reciclaje y el cuidado responsable del agua para el riego de áreas verdes.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center !align-middle text-[#0f3d56]">Enfoque Orientación al Bien Común</td>
+                            <td class="text-center !align-middle font-medium text-slate-700">Responsabilidad y Empatía</td>
+                            <td class="text-justify">Los estudiantes colaboran equitativamente en equipo durante la experimentación, comparten materiales y asumen compromisos para proteger un recurso vital que beneficia a toda la comunidad educativa.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- 6. DESARROLLO DE LA EXPERIENCIA -->
-        <section class="mb-8">
-            <h2 class="font-bold text-lg mb-2 uppercase">6. Desarrollo de la Experiencia (Indagación Científica y Enfoque STEAM)</h2>
-            <table class="w-full border-collapse border border-gray-800 text-sm">
-                <thead>
-                    <tr class="bg-gray-100">
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/6">Momentos</th>
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center">Estrategias y Actividades Articuladas</th>
-                        <th class="border border-gray-800 p-2 font-bold uppercase text-center w-1/6">Duración</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="border border-gray-800 p-2 font-bold text-center align-middle uppercase">1. Inicio</td>
-                        <td class="border border-gray-800 p-2 align-top">
-                            <ul class="list-disc pl-4 space-y-2">
-                                <li><strong>Motivación y problematización:</strong> Se muestra a los estudiantes dos frascos transparentes: uno con agua limpia y otro con agua turbia mezclada con tierra y hojas secas. Se pregunta: <em>"¿Podríamos limpiar esta agua sucia para regar las plantas del colegio sin usar máquinas eléctricas?"</em></li>
-                                <li><strong>Rescate de saberes previos:</strong> Mediante lluvia de ideas, los niños comentan cómo han visto limpiar el agua o qué materiales naturales (como piedras, arena o telas) podrían atrapar la suciedad.</li>
-                                <li><strong>Conflicto cognitivo:</strong> <em>¿Importa el orden en que coloquemos los materiales dentro de un filtro o funcionará igual en cualquier orden?</em></li>
-                                <li><strong>Propósito y acuerdos:</strong> Se comunica el propósito de la experiencia, los criterios de evaluación y las normas de seguridad e higiene para el trabajo experimental en equipo.</li>
-                            </ul>
-                        </td>
-                        <td class="border border-gray-800 p-2 text-center align-middle">15 min</td>
-                    </tr>
-                    <tr>
-                        <td class="border border-gray-800 p-2 font-bold text-center align-middle uppercase">2. Desarrollo</td>
-                        <td class="border border-gray-800 p-2 align-top">
-                            <ul class="list-decimal pl-4 space-y-2">
-                                <li><strong>Planteamiento del problema e hipótesis (Ciencia):</strong> Organizados en equipos, los estudiantes registran la pregunta de indagación en su ficha y redactan sus hipótesis sobre qué materiales y en qué orden retendrán mayor cantidad de impurezas.</li>
-                                <li><strong>Diseño creativo del prototipo (Arte e Ingeniería):</strong> Antes de construir, cada equipo dibuja un boceto detallado de su filtro casero indicando el orden y grosor de cada capa (algodón, carbón, arena fina, arena gruesa y grava/piedras pequeñas) dentro de una botella plástica cortada.</li>
-                                <li><strong>Implementación y experimentación (Tecnología e Ingeniería):</strong> Los equipos ensamblan su filtro casero utilizando materiales reciclados. Luego, vierten una cantidad exacta de agua turbia (250 ml) y observan el proceso de filtración paso a paso.</li>
-                                <li><strong>Registro y análisis cuantitativo (Matemática):</strong> Utilizando vasos medidores y cronómetros, miden la cantidad de agua filtrada recuperada (en ml) y el tiempo que tardó el proceso. Registran los datos en una tabla comparativa y elaboran un gráfico de barras simple.</li>
-                                <li><strong>Validación y contraste de hipótesis (Ciencia):</strong> Comparan el color y claridad del agua obtenida frente a la muestra inicial. Si el agua aún sale turbia, analizan el porqué, reajustan las capas de su prototipo y vuelven a probarlo.</li>
-                                <li><strong>Comunicación visual (Arte):</strong> Cada grupo elabora una breve infografía visual explicando cómo funciona su filtro y por qué es importante reutilizar el agua para el riego escolar (aclarando que el agua filtrada es para riego y no para consumo humano directo).</li>
-                            </ul>
-                        </td>
-                        <td class="border border-gray-800 p-2 text-center align-middle">60 min</td>
-                    </tr>
-                    <tr>
-                        <td class="border border-gray-800 p-2 font-bold text-center align-middle uppercase">3. Cierre</td>
-                        <td class="border border-gray-800 p-2 align-top">
-                            <ul class="list-disc pl-4 space-y-2">
-                                <li><strong>Socialización:</strong> Los equipos presentan brevemente su prototipo funcional, muestran el agua filtrada y comparten sus resultados gráficos e infografías con toda el aula.</li>
-                                <li><strong>Evaluación y Metacognición:</strong> Se reflexiona colectivamente mediante las preguntas: <em>¿Qué aprendimos hoy al combinar ciencia, matemática y arte para resolver un problema real? ¿Qué dificultades tuvimos al armar el filtro y cómo las superamos? ¿Cómo podemos aplicar este aprendizaje para cuidar el agua en casa y en el colegio?</em></li>
-                            </ul>
-                        </td>
-                        <td class="border border-gray-800 p-2 text-center align-middle">15 min</td>
-                    </tr>
-                </tbody>
-            </table>
+        <section class="mb-6">
+            <h2 class="section-title">6. Desarrollo de la Experiencia (Indagación Científica y Enfoque STEAM)</h2>
+            <div class="rounded-lg overflow-hidden border border-slate-300">
+                <table class="academic-table text-sm border-none">
+                    <thead>
+                        <tr>
+                            <th class="uppercase text-center w-[15%]">Momentos</th>
+                            <th class="uppercase text-center">Estrategias y Actividades Articuladas</th>
+                            <th class="uppercase text-center w-[14%]">Duración</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold text-center !align-middle uppercase text-[#0f3d56] bg-slate-50/70">1. Inicio</td>
+                            <td class="text-justify">
+                                <ul class="list-disc pl-4 space-y-2 marker:text-[#0e7490]">
+                                    <li><strong class="text-slate-900">Motivación y problematización:</strong> Se muestra a los estudiantes dos frascos transparentes: uno con agua limpia y otro con agua turbia mezclada con tierra y hojas secas. Se pregunta: <em class="text-[#0f3d56]">"¿Podríamos limpiar esta agua sucia para regar las plantas del colegio sin usar máquinas eléctricas?"</em></li>
+                                    <li><strong class="text-slate-900">Rescate de saberes previos:</strong> Mediante lluvia de ideas, los niños comentan cómo han visto limpiar el agua o qué materiales naturales (como piedras, arena o telas) podrían atrapar la suciedad.</li>
+                                    <li><strong class="text-slate-900">Conflicto cognitivo:</strong> <em class="text-[#0f3d56]">¿Importa el orden en que coloquemos los materiales dentro de un filtro o funcionará igual en cualquier orden?</em></li>
+                                    <li><strong class="text-slate-900">Propósito y acuerdos:</strong> Se comunica el propósito de la experiencia, los criterios de evaluación y las normas de seguridad e higiene para el trabajo experimental en equipo.</li>
+                                </ul>
+                            </td>
+                            <td class="text-center !align-middle">
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#0f3d56] border border-sky-200 whitespace-nowrap">15 min</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center !align-middle uppercase text-[#0f3d56] bg-slate-50/70">2. Desarrollo</td>
+                            <td class="text-justify">
+                                <ul class="list-decimal pl-4 space-y-2 marker:font-bold marker:text-[#0e7490]">
+                                    <li><strong class="text-slate-900">Planteamiento del problema e hipótesis (Ciencia):</strong> Organizados en equipos, los estudiantes registran la pregunta de indagación en su ficha y redactan sus hipótesis sobre qué materiales y en qué orden retendrán mayor cantidad de impurezas.</li>
+                                    <li><strong class="text-slate-900">Diseño creativo del prototipo (Arte e Ingeniería):</strong> Antes de construir, cada equipo dibuja un boceto detallado de su filtro casero indicando el orden y grosor de cada capa (algodón, carbón, arena fina, arena gruesa y grava/piedras pequeñas) dentro de una botella plástica cortada.</li>
+                                    <li><strong class="text-slate-900">Implementación y experimentación (Tecnología e Ingeniería):</strong> Los equipos ensamblan su filtro casero utilizando materiales reciclados. Luego, vierten una cantidad exacta de agua turbia (250 ml) y observan el proceso de filtración paso a paso.</li>
+                                    <li><strong class="text-slate-900">Registro y análisis cuantitativo (Matemática):</strong> Utilizando vasos medidores y cronómetros, miden la cantidad de agua filtrada recuperada (en ml) y el tiempo que tardó el proceso. Registran los datos en una tabla comparativa y elaboran un gráfico de barras simple.</li>
+                                    <li><strong class="text-slate-900">Validación y contraste de hipótesis (Ciencia):</strong> Comparan el color y claridad del agua obtenida frente a la muestra inicial. Si el agua aún sale turbia, analizan el porqué, reajustan las capas de su prototipo y vuelven a probarlo.</li>
+                                    <li><strong class="text-slate-900">Comunicación visual (Arte):</strong> Cada grupo elabora una breve infografía visual explicando cómo funciona su filtro y por qué es importante reutilizar el agua para el riego escolar (aclarando que el agua filtrada es para riego y no para consumo humano directo).</li>
+                                </ul>
+                            </td>
+                            <td class="text-center !align-middle">
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#0f3d56] border border-sky-200 whitespace-nowrap">60 min</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center !align-middle uppercase text-[#0f3d56] bg-slate-50/70">3. Cierre</td>
+                            <td class="text-justify">
+                                <ul class="list-disc pl-4 space-y-2 marker:text-[#0e7490]">
+                                    <li><strong class="text-slate-900">Socialización:</strong> Los equipos presentan brevemente su prototipo funcional, muestran el agua filtrada y comparten sus resultados gráficos e infografías con toda el aula.</li>
+                                    <li><strong class="text-slate-900">Evaluación y Metacognición:</strong> Se reflexiona colectivamente mediante las preguntas: <em class="text-[#0f3d56]">¿Qué aprendimos hoy al combinar ciencia, matemática y arte para resolver un problema real? ¿Qué dificultades tuvimos al armar el filtro y cómo las superamos? ¿Cómo podemos aplicar este aprendizaje para cuidar el agua en casa y en el colegio?</em></li>
+                                </ul>
+                            </td>
+                            <td class="text-center !align-middle">
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#0f3d56] border border-sky-200 whitespace-nowrap">15 min</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- 7. MATERIALES Y RECURSOS -->
         <section class="mb-6">
-            <h2 class="font-bold text-lg uppercase mb-2">7. Materiales y Recursos</h2>
-            <ul class="list-disc pl-5 space-y-1">
-                <li>Botellas plásticas transparentes recicladas (cortadas previamente por el docente para seguridad).</li>
-                <li>Materiales filtrantes: algodón o gasa, carbón vegetal triturado, arena fina, arena gruesa y grava (piedras pequeñas lavadas).</li>
-                <li>Muestra de agua turbia (agua con tierra y hojas), vasos transparentes medidores (en ml) y cronómetro.</li>
-                <li>Fichas de indagación científica, cartulinas, plumones, colores y reglas para bocetos, gráficos e infografías.</li>
-            </ul>
+            <h2 class="section-title">7. Materiales y Recursos</h2>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-5 py-3.5">
+                <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800 marker:text-[#0e7490]">
+                    <li>Botellas plásticas transparentes recicladas (cortadas previamente por el docente para seguridad).</li>
+                    <li>Materiales filtrantes: algodón o gasa, carbón vegetal triturado, arena fina, arena gruesa y grava (piedras pequeñas lavadas).</li>
+                    <li>Muestra de agua turbia (agua con tierra y hojas), vasos transparentes medidores (en ml) y cronómetro.</li>
+                    <li>Fichas de indagación científica, cartulinas, plumones, colores y reglas para bocetos, gráficos e infografías.</li>
+                </ul>
+            </div>
         </section>
 
         <!-- 8. INSTRUMENTOS DE EVALUACIÓN -->
-        <section class="mb-12">
-            <h2 class="font-bold text-lg uppercase mb-2">8. Instrumentos de Evaluación</h2>
-            <ul class="list-disc pl-5 space-y-1">
-                <li>Lista de cotejo (evaluación formativa integrada de las competencias STEAM).</li>
-            </ul>
+        <section class="mb-10">
+            <h2 class="section-title">8. Instrumentos de Evaluación</h2>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-5 py-3.5">
+                <ul class="list-disc pl-5 space-y-1 text-sm text-slate-800 marker:text-[#0e7490]">
+                    <li>Lista de cotejo (evaluación formativa integrada de las competencias STEAM).</li>
+                </ul>
+            </div>
         </section>
 
         <!-- ANEXO: LISTA DE COTEJO -->
-        <section class="mb-6 break-before-page">
-            <h2 class="font-bold text-lg uppercase text-center mb-4">Anexo: Lista de Cotejo (Experiencia STEAM)</h2>
-            <table class="w-full border-collapse border border-gray-800 text-sm">
-                <thead>
-                    <tr class="bg-gray-100">
-                        <th class="border border-gray-800 p-2 font-bold text-center w-10">N°</th>
-                        <th class="border border-gray-800 p-2 font-bold text-center">Nombres y Apellidos</th>
-                        <th class="border border-gray-800 p-2 font-bold text-center w-24 text-xs">Criterio 1 (CyT): Formula hipótesis y compara la turbidez del agua con evidencias. (Sí/No)</th>
-                        <th class="border border-gray-800 p-2 font-bold text-center w-24 text-xs">Criterio 2 (T/E): Diseña, construye y valida su filtro casero ordenando las capas. (Sí/No)</th>
-                        <th class="border border-gray-800 p-2 font-bold text-center w-24 text-xs">Criterio 3 (Mat): Registra volumen y tiempo en tablas y los representa en un gráfico. (Sí/No)</th>
-                        <th class="border border-gray-800 p-2 font-bold text-center w-24 text-xs">Criterio 4 (Arte): Elabora creativamente el boceto del filtro y la infografía. (Sí/No)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="border border-gray-800 p-2 text-center h-8">1</td>
-                        <td class="border border-gray-800 p-2"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                    </tr>
-                    <tr>
-                        <td class="border border-gray-800 p-2 text-center h-8">2</td>
-                        <td class="border border-gray-800 p-2"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                    </tr>
-                    <tr>
-                        <td class="border border-gray-800 p-2 text-center h-8">3</td>
-                        <td class="border border-gray-800 p-2"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                    </tr>
-                    <tr>
-                        <td class="border border-gray-800 p-2 text-center h-8">4</td>
-                        <td class="border border-gray-800 p-2"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                    </tr>
-                    <tr>
-                        <td class="border border-gray-800 p-2 text-center h-8">5</td>
-                        <td class="border border-gray-800 p-2"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                        <td class="border border-gray-800 p-2 text-center"></td>
-                    </tr>
-                </tbody>
-            </table>
+        <section class="mb-4 break-before-page">
+            <div class="text-center mb-5 pb-3 border-b border-slate-200">
+                <h2 class="font-extrabold text-lg uppercase tracking-wide text-[#0f3d56]">
+                    Anexo: Lista de Cotejo (Experiencia STEAM)
+                </h2>
+                <div class="w-16 h-1 bg-[#0e7490] mx-auto rounded-full mt-2"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden border border-slate-300">
+                <table class="academic-table text-sm border-none">
+                    <thead>
+                        <tr>
+                            <th class="text-center w-10">N°</th>
+                            <th class="text-center">Nombres y Apellidos</th>
+                            <th class="text-center w-28 text-[11px] leading-tight">Criterio 1 (CyT): Formula hipótesis y compara la turbidez del agua con evidencias. (Sí/No)</th>
+                            <th class="text-center w-28 text-[11px] leading-tight">Criterio 2 (T/E): Diseña, construye y valida su filtro casero ordenando las capas. (Sí/No)</th>
+                            <th class="text-center w-28 text-[11px] leading-tight">Criterio 3 (Mat): Registra volumen y tiempo en tablas y los representa en un gráfico. (Sí/No)</th>
+                            <th class="text-center w-28 text-[11px] leading-tight">Criterio 4 (Arte): Elabora creativamente el boceto del filtro y la infografía. (Sí/No)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center font-semibold text-slate-600 h-9 !align-middle">1</td>
+                            <td></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-semibold text-slate-600 h-9 !align-middle">2</td>
+                            <td></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-semibold text-slate-600 h-9 !align-middle">3</td>
+                            <td></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-semibold text-slate-600 h-9 !align-middle">4</td>
+                            <td></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-semibold text-slate-600 h-9 !align-middle">5</td>
+                            <td></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
     </div>
 
