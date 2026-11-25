@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FICHA DE TRABAJO - Didáctica de las Ciencias Naturales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de color y tipografía */
+        :root {
+            --color-guindo: #7A1C2E;
+            --color-guindo-suave: #FAF4F5;
+            --color-texto: #1F2937;
+            --color-texto-secundario: #4B5563;
+            --color-borde: #D1D5DB;
+            --color-fondo: #FFFFFF;
+            --color-fondo-suave: #F9FAFB;
+        }
+
+        /* Reset básico */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Contenedor principal mobile-first */
+        .documento {
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 20px 16px 36px;
+            background-color: var(--color-fondo);
+        }
+
+        /* Encabezado principal */
+        .encabezado {
+            border-bottom: 2.5px solid var(--color-guindo);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .encabezado h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-guindo);
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+
+        /* Tabla / cuadrícula de datos informativos */
+        .datos-informativos {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+            border: 1px solid var(--color-borde);
+        }
+
+        .datos-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            border: 1px solid var(--color-borde);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .dato-fila {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--color-borde);
+            background-color: var(--color-fondo);
+        }
+
+        .dato-fila:last-child {
+            border-bottom: none;
+        }
+
+        .dato-etiqueta {
+            font-weight: 700;
+            color: var(--color-guindo);
+            margin-right: 4px;
+        }
+
+        .integrantes-bloque {
+            background-color: var(--color-fondo-suave);
+        }
+
+        .integrantes-lista {
+            list-style-type: disc;
+            margin-top: 6px;
+            padding-left: 20px;
+        }
+
+        .integrantes-lista li {
+            margin-bottom: 2px;
+        }
+
+        /* Secciones de Propósito y Consigna */
+        .bloque-introductorio {
+            margin-bottom: 20px;
+            padding: 14px 16px;
+            border-left: 3.5px solid var(--color-guindo);
+            background-color: var(--color-guindo-suave);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .bloque-introductorio h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--color-guindo);
+            margin-bottom: 6px;
+        }
+
+        .bloque-introductorio p {
+            color: var(--color-texto);
+        }
+
+        /* Apartados numerados */
+        .apartados {
+            margin-top: 26px;
+        }
+
+        .apartado {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .apartado:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .apartado h3 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--color-guindo);
+            margin-bottom: 6px;
+        }
+
+        .pregunta-guia {
+            font-size: 0.94rem;
+            font-style: italic;
+            color: var(--color-texto-secundario);
+            margin-bottom: 10px;
+        }
+
+        .pregunta-guia p {
+            margin-bottom: 2px;
+        }
+
+        .respuesta-caja {
+            background-color: var(--color-fondo-suave);
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            padding: 12px 14px;
+        }
+
+        .respuesta-etiqueta {
+            font-weight: 700;
+            color: var(--color-texto);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .respuesta-caja p {
+            margin-bottom: 8px;
+        }
+
+        .respuesta-caja p:last-child {
+            margin-bottom: 0;
+        }
+
+        .respuesta-caja ul,
+        .respuesta-caja ol {
+            padding-left: 20px;
+            margin-top: 6px;
+        }
+
+        .respuesta-caja li {
+            margin-bottom: 6px;
+        }
+
+        .respuesta-caja li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Adaptación para tablet y escritorio */
+        @media (min-width: 640px) {
+            .documento {
+                padding: 36px 40px 48px;
+            }
+
+            .encabezado h1 {
+                font-size: 1.75rem;
+            }
+
+            .datos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dato-fila:nth-child(odd):not(.span-2) {
+                border-right: 1px solid var(--color-borde);
+            }
+
+            .span-2 {
+                grid-column: span 2;
+            }
+
+            .integrantes-lista {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4px 24px;
+            }
+        }
+
+        /* Optimización para impresión en formato A4 */
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm 16mm;
+            }
+
+            body {
+                font-size: 11pt;
+                line-height: 1.45;
+                background-color: #FFFFFF;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .documento {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+
+            .encabezado {
+                margin-bottom: 14px;
+                padding-bottom: 8px;
+            }
+
+            .encabezado h1 {
+                font-size: 16pt;
+            }
+
+            .datos-grid {
+                margin-bottom: 16px;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .bloque-introductorio {
+                margin-bottom: 14px;
+                padding: 10px 12px;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .apartado {
+                margin-bottom: 16px;
+                padding-bottom: 12px;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            h1, h2, h3 {
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="documento">
+        <!-- 1. Encabezado -->
+        <header class="encabezado">
+            <h1>FICHA DE TRABAJO</h1>
+        </header>
+
+        <!-- Datos informativos -->
+        <section class="datos-grid" aria-label="Datos informativos">
+            <div class="dato-fila">
+                <span class="dato-etiqueta">Curso:</span> Didáctica de las Ciencias Naturales
+            </div>
+            <div class="dato-fila">
+                <span class="dato-etiqueta">Código:</span> 100000EP54
+            </div>
+            <div class="dato-fila">
+                <span class="dato-etiqueta">Semana:</span> 16 – Sesión 31
+            </div>
+            <div class="dato-fila">
+                <span class="dato-etiqueta">Modalidad:</span> Virtual en vivo
+            </div>
+            <div class="dato-fila span-2">
+                <span class="dato-etiqueta">Organización:</span> Equipos de cinco integrantes.
+            </div>
+            <div class="dato-fila span-2 integrantes-bloque">
+                <span class="dato-etiqueta">Integrantes:</span> (Grupo 9)
+                <ul class="integrantes-lista">
+                    <li>Callupe Llallico Aaron</li>
+                    <li>Espinoza Soto Rocio</li>
+                    <li>Inga Moreno Estefany</li>
+                    <li>Sanchez Verastegui Ruth</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. Propósito de la actividad -->
+        <section class="bloque-introductorio">
+            <h2>Propósito de la actividad</h2>
+            <p>Diseñar y fundamentar un recurso didáctico que pueda utilizarse en una experiencia de aprendizaje científico dirigida a estudiantes de Educación Primaria, explicando su propósito, materiales, uso pedagógico y evidencias de aprendizaje.</p>
+        </section>
+
+        <!-- 3. Consigna -->
+        <section class="bloque-introductorio">
+            <h2>Consigna</h2>
+            <p>En equipo, seleccionen o diseñen un recurso didáctico que permita desarrollar una experiencia de aprendizaje científico. Completen cada apartado de la ficha con respuestas claras y concretas. Recuerden que el recurso debe tener una intención pedagógica y favorecer la participación activa de los niños.</p>
+        </section>
+
+        <!-- 4. Los 7 apartados numerados -->
+        <section class="apartados" aria-label="Desarrollo de la ficha">
+            <!-- Apartado 1 -->
+            <article class="apartado">
+                <h3>1. Nombre del recurso</h3>
+                <div class="pregunta-guia">
+                    <p>¿Cómo se denomina el recurso didáctico que diseñaron o seleccionaron?</p>
+                </div>
+                <div class="respuesta-caja">
+                    <span class="respuesta-etiqueta">Respuesta:</span>
+                    <p>Filtro de Agua Casero por Capas (Modelo Funcional de Filtración Física).</p>
+                </div>
+            </article>
+
+            <!-- Apartado 2 -->
+            <article class="apartado">
+                <h3>2. Propósito</h3>
+                <div class="pregunta-guia">
+                    <p>¿Qué aprendizaje se busca promover mediante este recurso?</p>
+                    <p>Consideren qué se espera que los niños aprendan o desarrollen al utilizarlo.</p>
+                </div>
+                <div class="respuesta-caja">
+                    <span class="respuesta-etiqueta">Respuesta:</span>
+                    <p>Promover que los estudiantes de Educación Primaria (4.º grado) indaguen y comprendan cómo los materiales de distinto tamaño de partícula retienen impurezas sólidas en el agua mediante un proceso de filtración física. Se espera que desarrollen habilidades científicas como formular predicciones, manipular variables (orden o grosor de las capas), observar cambios en la turbidez del agua, registrar resultados y reconocer los alcances y límites de un modelo casero.</p>
+                </div>
+            </article>
+
+            <!-- Apartado 3 -->
+            <article class="apartado">
+                <h3>3. Materiales</h3>
+                <div class="pregunta-guia">
+                    <p>¿Qué elementos utilizarán para elaborar o implementar el recurso?</p>
+                    <p>Mencionen los materiales necesarios y sus características.</p>
+                </div>
+                <div class="respuesta-caja">
+                    <span class="respuesta-etiqueta">Respuesta:</span>
+                    <ul>
+                        <li>1 botella PET transparente de 1.5 o 2 litros (cortada por la base, con la tapa perforada o cubierta con gasa, para permitir la visibilidad de todas las capas y el paso del agua).</li>
+                        <li>Algodón natural o gasa limpia (capa base porosa que retiene partículas muy finas y evita que los materiales superiores caigan).</li>
+                        <li>Carbón activado o carbón vegetal triturado y lavado (material poroso que ayuda a reducir olores y retener partículas finas).</li>
+                        <li>Arena fina limpia (granos pequeños que filtran sedimentos diminutos).</li>
+                        <li>Arena gruesa limpia (granos medianos que retienen impurezas de tamaño intermedio).</li>
+                        <li>Grava o piedras pequeñas lavadas (capa superior que detiene hojas, ramas y partículas grandes).</li>
+                        <li>2 vasos transparentes (uno con agua turbia preparada con tierra y restos vegetales, y otro vacío para recolectar y comparar el agua filtrada).</li>
+                        <li>Cuchara o varilla y una lupa escolar (para observar los sedimentos antes y después de la filtración).</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Apartado 4 -->
+            <article class="apartado">
+                <h3>4. Uso pedagógico</h3>
+                <div class="pregunta-guia">
+                    <p>¿Qué harán los niños con el recurso durante la experiencia de aprendizaje?</p>
+                    <p>Describan las acciones que realizarán los estudiantes: observar, manipular, explorar, experimentar, comparar, registrar o explicar, según corresponda.</p>
+                </div>
+                <div class="respuesta-caja">
+                    <span class="respuesta-etiqueta">Respuesta:</span>
+                    <ol>
+                        <li><strong>Explorar y predecir:</strong> Los estudiantes observan el agua turbia y los materiales filtrantes con la lupa, y formulan hipótesis sobre qué capa retendrá cada tipo de residuo y cómo saldrá el agua.</li>
+                        <li><strong>Manipular y construir:</strong> En equipos, arman el filtro colocando las capas en orden (del material más fino en la base al más grueso arriba) dentro de la botella invertida.</li>
+                        <li><strong>Experimentar y variar un factor:</strong> Vierten lentamente el agua turbia y observan su recorrido por cada capa. Como reto indagatorio, comparan dos filtros variando un factor (por ejemplo, uno con todas las capas ordenadas y otro sin arena fina o con distinto grosor) para analizar la diferencia en el resultado.</li>
+                        <li><strong>Comparar y registrar:</strong> Colocan el vaso con agua turbia original junto al vaso con agua filtrada, comparan claridad, color, presencia de sedimentos y tiempo de filtrado, y anotan sus hallazgos en una tabla de registro.</li>
+                        <li><strong>Explicar:</strong> Socializan sus conclusiones explicando cómo funciona la filtración física y aclaran que el modelo no hace el agua potable por sí solo, ya que no elimina microorganismos invisibles.</li>
+                    </ol>
+                </div>
+            </article>
+
+            <!-- Apartado 5 -->
+            <article class="apartado">
+                <h3>5. Observación</h3>
+                <div class="pregunta-guia">
+                    <p>¿Qué podrán observar o comparar los niños al utilizar el recurso?</p>
+                    <p>Expliquen qué características, cambios o diferencias podrán identificar.</p>
+                </div>
+                <div class="respuesta-caja">
+                    <span class="respuesta-etiqueta">Respuesta:</span>
+                    <p>Los niños podrán observar y comparar:</p>
+                    <ul>
+                        <li>El nivel de turbidez y el color del agua antes y después de atravesar el filtro (de marrón opaco a mucho más clara).</li>
+                        <li>La retención progresiva de sedimentos en cada capa: hojas y restos grandes en la grava, tierra gruesa en la arena gruesa y partículas diminutas en la arena fina y el algodón.</li>
+                        <li>La velocidad de filtración según el grosor y el tipo de material utilizado.</li>
+                        <li>Las diferencias entre el agua filtrada con todas las capas frente a la filtrada cuando se omite o modifica una capa.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Apartado 6 -->
+            <article class="apartado">
+                <h3>6. Evidencia de aprendizaje</h3>
+                <div class="pregunta-guia">
+                    <p>¿Qué registro, dibujo, explicación o producto elaborarán los niños para demostrar lo aprendido?</p>
+                </div>
+                <div class="respuesta-caja">
+                    <span class="respuesta-etiqueta">Respuesta:</span>
+                    <p>Los estudiantes elaborarán una Ficha de Registro de Indagación que incluya:</p>
+                    <ul>
+                        <li>Un dibujo rotulado del modelo funcional indicando el orden de las capas y la función de cada una.</li>
+                        <li>Una tabla comparativa ("Antes de filtrar" vs. "Después de filtrar") describiendo color, olor, transparencia y presencia de residuos sólidos.</li>
+                        <li>Una explicación breve escrita u oral donde respondan a la pregunta de indagación, contrasten su predicción inicial con lo observado y mencionen al menos un límite del filtro casero (por qué aún requiere hervirse o desinfectarse para ser segura para el consumo).</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Apartado 7 -->
+            <article class="apartado">
+                <h3>7. Fundamentación pedagógica</h3>
+                <div class="pregunta-guia">
+                    <p>¿Por qué eligieron ese recurso y por qué consideran que es adecuado para promover el aprendizaje científico en los niños?</p>
+                    <p>Justifiquen su elección considerando el propósito de aprendizaje, los materiales disponibles, la participación de los niños y las posibilidades de exploración.</p>
+                </div>
+                <div class="respuesta-caja">
+                    <span class="respuesta-etiqueta">Respuesta:</span>
+                    <p>Elegimos el Filtro de Agua Casero por Capas porque transforma materiales cotidianos, reciclables y de bajo costo en un modelo funcional dinámico alineado con el enfoque de indagación científica. A diferencia de una maqueta estática o decorativa, este recurso permite representar un proceso real, manipular variables (grosor u orden de las capas) y observar cambios inmediatos en el fenómeno, evitando que la actividad se reduzca a una simple manualidad. Además, democratiza la experimentación en el aula de primaria sin requerir un laboratorio equipado, garantiza la participación activa de todos los niños en la predicción, experimentación y registro, y favorece el rigor científico al permitir discutir explícitamente los límites del modelo (aclarando que la filtración física reduce la turbidez pero no elimina microorganismos).</p>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
