@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencia de Aprendizaje - Enfoque STEAM</title>
+    <!-- Tailwind CSS para estilos modernos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans (títulos) e Inter (lectura limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Configuración general de tipografía y fondo de pantalla */
+        body {
+            background-color: #e2e8f0; /* Fondo neutro elegante para resaltar la hoja A4 */
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.5;
+            color: #1e293b;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        h1, h2, h3, th {
+            font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif;
+        }
+
+        /* Contenedor principal simulando hoja A4 */
+        .a4-container {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 18mm 18mm 20mm 18mm;
+            margin: 2rem auto 3rem auto;
+            background: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.15), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+            border-top: 6px solid #0e7490; /* Acento superior sobrio */
+        }
+
+        /* Estilo uniforme para encabezados de sección */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #0f172a;
+            border-left: 4px solid #0e7490;
+            padding-left: 0.75rem;
+            padding-top: 0.15rem;
+            padding-bottom: 0.15rem;
+            margin-bottom: 0.85rem;
+            background: linear-gradient(90deg, #f0f9ff 0%, rgba(255, 255, 255, 0) 85%);
+        }
+
+        /* Tablas académicas estilizadas */
+        .academic-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #cbd5e1;
+        }
+
+        .academic-table thead tr {
+            background-color: #0f3d56;
+            color: #ffffff;
+        }
+
+        .academic-table th {
+            border: 1px solid #0c3145;
+            padding: 0.6rem 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .academic-table td {
+            border: 1px solid #cbd5e1;
+            padding: 0.65rem 0.7rem;
+            vertical-align: top;
+        }
+
+        .academic-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Reglas específicas para impresión y exportación a PDF */
+        @media print {
+            @page {
+                size: A4;
+                margin: 14mm;
+            }
+            body {
+                background: #ffffff;
+                background-image: none;
+            }
+            .a4-container {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border-radius: 0;
+                border-top: none;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .break-before-page {
+                page-break-before: always;
+                break-before: page;
+            }
+            tr {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Barra flotante de acción (solo visible en pantalla, se oculta al imprimir) -->
+    
+
+    <div class="a4-container">
+        <!-- Encabezado y Título principal -->
+        <header class="text-center pb-5 mb-7 border-b-2 border-slate-200">
+            <h1 class="text-xl font-extrabold uppercase tracking-wide text-[#0f3d56] mb-2">
+                Experiencia de Aprendizaje (Enfoque STEAM)
+            </h1>
+            <div class="w-20 h-1 bg-[#0e7490] mx-auto rounded-full mb-3"></div>
+            <h2 class="text-base font-bold text-slate-700 leading-snug max-w-2xl mx-auto">
+                “¿Por qué el agua de lluvia arrastra la tierra en algunos cerros y en otros no?: Exploramos la erosión del suelo con un simulador de laderas”
+            </h2>
+        </header>
+
+        <!-- 1. DATOS INFORMATIVOS -->
+        <section class="mb-6">
+            <h2 class="section-title">1. Datos Informativos</h2>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-5 py-4">
+                <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800 marker:text-[#0e7490]">
+                    <li><span class="font-bold text-slate-900">Institución Educativa:</span> I.E.P. "Cristo Te Ama"</li>
+                    <li><span class="font-bold text-slate-900">Grado y Sección:</span> 4.° Grado de Primaria</li>
+                    <li><span class="font-bold text-slate-900">Áreas Articuladas:</span> Ciencia y Tecnología (eje central), Matemática y Arte y Cultura</li>
+                    <li><span class="font-bold text-slate-900">Duración:</span> 90 minutos</li>
+                    <li>
+                        <span class="font-bold text-slate-900">Docentes (Equipo):</span>
+                        <ul class="list-disc ml-6 mt-1 space-y-0.5 marker:text-slate-400">
+                            <li>Callupe Llallico, Aaron Sixto</li>
+                            <li>Espinoza Soto, Rocio Grace</li>
+                            <li>Inga Moreno, Estefany Yeraldin</li>
+                            <li>Sánchez Verastegui, Ruth Ester</li>
+                        </ul>
+                    </li>
+                    <li><span class="font-bold text-slate-900">Fecha:</span> 26 de noviembre de 2026</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. PROPÓSITO DE APRENDIZAJE -->
+        <section class="mb-6">
+            <h2 class="section-title">2. Propósito de Aprendizaje</h2>
+            <div class="rounded-lg overflow-hidden border border-slate-300">
+                <table class="academic-table text-sm border-none">
+                    <thead>
+                        <tr>
+                            <th class="uppercase text-center w-1/3">¿Qué?</th>
+                            <th class="uppercase text-center w-1/3">¿Cómo?</th>
+                            <th class="uppercase text-center w-1/3">¿Para qué?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-justify">Indagar sobre la erosión hídrica del suelo y explicar cómo la cobertura vegetal protege las laderas frente al arrastre del agua de lluvia.</td>
+                            <td class="text-center">Mediante el uso de un recurso didáctico experimental (Simulador Comparativo de Erosión del Suelo), la medición cuantitativa de agua y sedimentos, y la representación visual de resultados.</td>
+                            <td class="text-center">Para comprender con evidencias científicas la importancia de las plantas en la conservación del suelo y promover acciones de reforestación en su comunidad.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. SITUACIÓN SIGNIFICATIVA -->
+        <section class="mb-6">
+            <h2 class="section-title">3. Situación Significativa</h2>
+            <div class="bg-[#f0f9ff]/60 border border-sky-200/80 border-l-4 border-l-[#0e7490] rounded-r-lg px-5 py-4 text-sm text-slate-800 space-y-2.5 text-justify">
+                <p>En la localidad de Tarma y en los alrededores de la I.E.P. "Cristo Te Ama", los estudiantes de 4.° grado han observado que durante la temporada de lluvias intensas, el agua que baja por los cerros sin vegetación arrastra gran cantidad de tierra, piedras y lodo hacia las calles y cultivos, mientras que en las laderas cubiertas de pasto y árboles el agua desciende mucho más limpia y sin causar deslizamientos. Esta situación genera inquietud en los niños sobre cómo proteger los suelos de su entorno.</p>
+                <p class="font-medium text-slate-900">Frente a esta problemática real de su comunidad, los estudiantes asumen el rol de investigadores escolares planteándose los siguientes retos de indagación:</p>
+                <ul class="list-disc pl-5 space-y-1.5 marker:text-[#0e7490]">
+                    <li>¿Cómo influye la presencia de plantas y hojarasca en la cantidad de tierra que arrastra el agua de lluvia en una ladera?</li>
+                    <li>¿De qué manera podemos comprobar y medir en el aula el efecto protector de las raíces mediante un simulador experimental?</li>
+                    <li>¿Cómo podemos comunicar gráficamente nuestros hallazgos para sensibilizar sobre el cuidado de las áreas verdes?</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 4. APRENDIZAJES ESPERADOS -->
+        <section class="mb-6">
+            <h2 class="section-title">4. Áreas Curriculares y Aprendizajes Esperados (Articulación STEAM)</h2>
+            <div class="rounded-lg overflow-hidden border border-slate-300">
+                <table class="academic-table text-xs border-none">
+                    <thead>
+                        <tr>
+                            <th class="uppercase text-center w-1/6">Área / Eje STEAM</th>
+                            <th class="uppercase text-center w-1/6">Competencia</th>
+                            <th class="uppercase text-center w-1/5">Capacidades</th>
+                            <th class="uppercase text-center w-1/4">Criterios de Evaluación</th>
+                            <th class="uppercase text-center w-1/5">Evidencias de Aprendizaje</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Ciencia -->
+                        <tr>
+                            <td class="text-center font-bold text-[#0f3d56]">
+                                Ciencia y Tecnología<br>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200">(S - Ciencia)</span>
+                            </td>
+                            <td class="text-left">Indaga mediante métodos científicos para construir sus conocimientos.</td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Problematiza situaciones para hacer indagación.</li>
+                                    <li>Genera y registra datos e información.</li>
+                                    <li>Analiza datos e información.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Formula hipótesis relacionando la presencia de raíces y cobertura vegetal con el arrastre de tierra.</li>
+                                    <li>Contrasta la turbidez y sedimentos recolectados en las tres laderas para explicar el fenómeno de la erosión.</li>
+                                </ul>
+                            </td>
+                            <td>Ficha de indagación científica con hipótesis, cuadro comparativo de observación y conclusiones fundamentadas.</td>
+                        </tr>
+                        <!-- Tecnología e Ingeniería -->
+                        <tr>
+                            <td class="text-center font-bold text-[#0f3d56]">
+                                Ciencia y Tecnología<br>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-800 border border-sky-200">(T/E - Tecnología e Ingeniería)</span>
+                            </td>
+                            <td class="text-left">Diseña y construye soluciones tecnológicas para resolver problemas de su entorno.</td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Implementa y valida la alternativa de solución tecnológica.</li>
+                                    <li>Evalúa y comunica el funcionamiento de su alternativa.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Ensambla y opera correctamente el simulador de tres canaletas manteniendo iguales condiciones de inclinación y riego.</li>
+                                </ul>
+                            </td>
+                            <td>Prototipo funcional del Simulador Comparativo de Erosión del Suelo (Trío de Laderas) operativo en equipo.</td>
+                        </tr>
+                        <!-- Matemática -->
+                        <tr>
+                            <td class="text-center font-bold text-[#0f3d56]">
+                                Matemática<br>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">(M - Matemática)</span>
+                            </td>
+                            <td class="text-left">Resuelve problemas de gestión de datos e incertidumbre.</td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Representa datos con gráficos y medidas estadísticas.</li>
+                                    <li>Comunica su comprensión de los conceptos estadísticos.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Mide con precisión los mililitros (ml) de agua de lluvia simulada y el volumen de agua escurrida en cada vaso recolector.</li>
+                                    <li>Representa comparativamente los volúmenes recolectados en un gráfico de barras simple.</li>
+                                </ul>
+                            </td>
+                            <td>Tabla de registro cuantitativo (volumen vertido vs. volumen recolectado) y gráfico de barras.</td>
+                        </tr>
+                        <!-- Arte y Cultura -->
+                        <tr>
+                            <td class="text-center font-bold text-[#0f3d56]">
+                                Arte y Cultura<br>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-50 text-teal-800 border border-teal-200">(A - Arte)</span>
+                            </td>
+                            <td class="text-left">Crea proyectos desde los lenguajes artísticos.</td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Aplica procesos creativos.</li>
+                                    <li>Evalúa y comunica sus procesos y proyectos.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul class="list-disc pl-3.5 space-y-1 marker:text-[#0e7490]">
+                                    <li>Representa mediante dibujos científicos comparativos el antes y después de las tres muestras de suelo y diseña un afiche de sensibilización.</li>
+                                </ul>
+                            </td>
+                            <td>Ilustración comparativa de las tres muestras de agua/suelo y cartel preventivo sobre reforestación.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. ENFOQUES TRANSVERSALES -->
+        <section class="mb-6">
+            <h2 class="section-title">5. Enfoques Transversales</h2>
+            <div class="rounded-lg overflow-hidden border border-slate-300">
+                <table class="academic-table text-sm border-none">
+                    <thead>
+                        <tr>
+                            <th class="uppercase text-center w-1/4">Enfoque Transversal</th>
+                            <th class="uppercase text-center w-1/4">Valores</th>
+                            <th class="uppercase text-center w-1/2">Actitudes o Acciones Observables</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold text-center !align-middle text-[#0f3d56]">Enfoque Ambiental</td>
+                            <td class="text-center !align-middle font-medium text-slate-700">Respeto a toda forma de vida y solidaridad planetaria</td>
+                            <td class="text-justify">Docentes y estudiantes analizan los efectos de la deforestación en los suelos de su localidad y promueven la conservación y sembrado de plantas para prevenir desastres naturales.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center !align-middle text-[#0f3d56]">Enfoque Orientación al Bien Común</td>
+                            <td class="text-center !align-middle font-medium text-slate-700">Responsabilidad y Cooperación</td>
+                            <td class="text-justify">Los estudiantes trabajan colaborativamente en equipos de 4 integrantes, cuidan los materiales experimentales y asumen compromisos para proteger las áreas verdes de su institución educativa.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. DESARROLLO DE LA EXPERIENCIA -->
+        <section class="mb-6">
+            <h2 class="section-title">6. Desarrollo de la Experiencia (Secuencia de Indagación y Recurso Didáctico)</h2>
+            <div class="rounded-lg overflow-hidden border border-slate-300">
+                <table class="academic-table text-sm border-none">
+                    <thead>
+                        <tr>
+                            <th class="uppercase text-center w-[15%]">Momentos</th>
+                            <th class="uppercase text-center">Estrategias y Actividades Articuladas</th>
+                            <th class="uppercase text-center w-[14%]">Duración</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold text-center !align-middle uppercase text-[#0f3d56] bg-slate-50/70">1. Inicio</td>
+                            <td class="text-justify">
+                                <ul class="list-disc pl-4 space-y-2 marker:text-[#0e7490]">
+                                    <li><strong class="text-slate-900">Motivación y problematización:</strong> El docente presenta dos fotografías contrastantes de cerros de la localidad tras una lluvia intensa: uno cubierto de vegetación y otro deforestado con deslizamiento de barro. Pregunta: <em class="text-[#0f3d56]">"¿Por qué en un cerro el agua baja oscura y llena de lodo, mientras que en el otro baja casi limpia?"</em></li>
+                                    <li><strong class="text-slate-900">Rescate de saberes previos:</strong> Mediante diálogo abierto, los estudiantes comparten experiencias sobre lluvias, huaycos o riego en jardines, identificando qué ocurre con la tierra suelta cuando cae agua con fuerza.</li>
+                                    <li><strong class="text-slate-900">Conflicto cognitivo:</strong> <em class="text-[#0f3d56]">Si cae exactamente la misma cantidad de lluvia sobre tres terrenos distintos (tierra sola, tierra con hojas secas y tierra con plantas), ¿en cuál se perderá más suelo y por qué?</em></li>
+                                    <li><strong class="text-slate-900">Propósito y acuerdos:</strong> Se comunica el propósito de la sesión y se establecen las normas de orden, limpieza y trabajo colaborativo en equipos de 4 integrantes.</li>
+                                </ul>
+                            </td>
+                            <td class="text-center !align-middle">
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#0f3d56] border border-sky-200 whitespace-nowrap">15 min</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center !align-middle uppercase text-[#0f3d56] bg-slate-50/70">2. Desarrollo</td>
+                            <td class="text-justify">
+                                <ul class="list-decimal pl-4 space-y-2 marker:font-bold marker:text-[#0e7490]">
+                                    <li><strong class="text-slate-900">Problematiza situaciones (Ciencia):</strong> En equipos, los estudiantes registran la pregunta de indagación en su ficha y formulan sus hipótesis: <em class="text-[#0f3d56]">"Si el suelo tiene plantas con raíces, entonces el agua arrastrará menos tierra porque las raíces la sujetan firmemente"</em>.</li>
+                                    <li><strong class="text-slate-900">Diseña estrategias y prepara el recurso (Ingeniería y Tecnología):</strong> El docente presenta el recurso didáctico <strong>"Simulador Comparativo de Erosión del Suelo (Trío de Laderas)"</strong>. Cada equipo verifica las tres canaletas inclinadas al mismo ángulo: Canaleta A (tierra sola), Canaleta B (tierra con hojarasca y ramitas) y Canaleta C (tierra con pasto enraizado), colgando un vaso recolector transparente en cada boquilla.</li>
+                                    <li><strong class="text-slate-900">Genera y registra datos (Experimentación y Matemática):</strong> Usando una botella regadera con tapa perforada, vierten exactamente <strong>500 ml de agua</strong> sobre cada canaleta desde la misma altura. Observan el recorrido del agua, miden el volumen recolectado en cada vaso (en ml) y registran el nivel de turbidez (muy turbia/barro, semi turbia, clara) en su tabla comparativa.</li>
+                                    <li><strong class="text-slate-900">Analiza datos e información (Ciencia y Matemática):</strong> Elaboran un gráfico de barras con los volúmenes obtenidos, comparan la cantidad de tierra asentada en el fondo de los tres vasos y contrastan los resultados con sus hipótesis iniciales.</li>
+                                    <li><strong class="text-slate-900">Evalúa y comunica resultados (Ciencia y Arte):</strong> Cada equipo ilustra comparativamente sus tres muestras en su ficha y crea un cartel breve con recomendaciones para prevenir la erosión mediante la siembra de plantas.</li>
+                                </ul>
+                            </td>
+                            <td class="text-center !align-middle">
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#0f3d56] border border-sky-200 whitespace-nowrap">60 min</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center !align-middle uppercase text-[#0f3d56] bg-slate-50/70">3. Cierre</td>
+                            <td class="text-justify">
+                                <ul class="list-disc pl-4 space-y-2 marker:text-[#0e7490]">
+                                    <li><strong class="text-slate-900">Socialización:</strong> Los equipos exponen sus tres vasos recolectores y explican con evidencias por qué la Canaleta C retuvo la tierra y filtró el agua más limpia.</li>
+                                    <li><strong class="text-slate-900">Metacognición y transferencia:</strong> Reflexionan mediante las preguntas: <em class="text-[#0f3d56]">¿De qué manera el simulador nos permitió observar un fenómeno que en la naturaleza tarda mucho tiempo? ¿Qué ajustes haríamos a nuestro prototipo para mejorar las mediciones? ¿Cómo podemos cuidar las áreas verdes de nuestra escuela y comunidad?</em></li>
+                                </ul>
+                            </td>
+                            <td class="text-center !align-middle">
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#0f3d56] border border-sky-200 whitespace-nowrap">15 min</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 7. MATERIALES Y RECURSOS -->
+        <section class="mb-6">
+            <h2 class="section-title">7. Materiales y Recursos</h2>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-5 py-3.5">
+                <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800 marker:text-[#0e7490]">
+                    <li><strong>Recurso didáctico principal:</strong> Simulador Comparativo de Erosión del Suelo (3 botellas plásticas de 2.5 L cortadas longitudinalmente en canaletas sobre base inclinada, 3 vasos transparentes recolectores colgados en las boquillas y 1 botella regadera con tapa perforada).</li>
+                    <li><strong>Muestras de suelo:</strong> Tierra de chacra o jardín, hojarasca con ramitas secas y pasto/alpiste sembrado con 12 días de anticipación para asegurar raíces firmes.</li>
+                    <li><strong>Instrumentos de medición y protección:</strong> Jarra medidora en mililitros (500 ml), bandejas plásticas recolectoras para evitar derrames y paños de limpieza.</li>
+                    <li><strong>Materiales de registro y expresión:</strong> Fichas de indagación científica, cartulinas, colores, plumones y reglas para gráficos estadísticos y carteles.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 8. INSTRUMENTOS DE EVALUACIÓN -->
+        <section class="mb-10">
+            <h2 class="section-title">8. Instrumentos de Evaluación</h2>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-5 py-3.5">
+                <ul class="list-disc pl-5 space-y-1 text-sm text-slate-800 marker:text-[#0e7490]">
+                    <li>Lista de cotejo (evaluación formativa del uso del recurso didáctico y articulación de competencias STEAM).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ANEXO: LISTA DE COTEJO -->
+        <section class="mb-4 break-before-page">
+            <div class="text-center mb-5 pb-3 border-b border-slate-200">
+                <h2 class="font-extrabold text-lg uppercase tracking-wide text-[#0f3d56]">
+                    Anexo: Lista de Cotejo (Experiencia STEAM)
+                </h2>
+                <div class="w-16 h-1 bg-[#0e7490] mx-auto rounded-full mt-2"></div>
+            </div>
+            <div class="rounded-lg overflow-hidden border border-slate-300">
+                <table class="academic-table text-sm border-none">
+                    <thead>
+                        <tr>
+                            <th class="text-center w-10">N°</th>
+                            <th class="text-center">Nombres y Apellidos</th>
+                            <th class="text-center w-28 text-[11px] leading-tight">Criterio 1 (CyT): Formula hipótesis y explica la erosión usando evidencias del simulador. (Sí/No)</th>
+                            <th class="text-center w-28 text-[11px] leading-tight">Criterio 2 (T/E): Opera el simulador manteniendo constantes la inclinación y el riego. (Sí/No)</th>
+                            <th class="text-center w-28 text-[11px] leading-tight">Criterio 3 (Mat): Mide en ml el agua recolectada y elabora un gráfico de barras. (Sí/No)</th>
+                            <th class="text-center w-28 text-[11px] leading-tight">Criterio 4 (Arte): Ilustra comparativamente las muestras y elabora su cartel preventivo. (Sí/No)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center font-semibold text-slate-600 h-9 !align-middle">1</td>
+                            <td></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-semibold text-slate-600 h-9 !align-middle">2</td>
+                            <td></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-semibold text-slate-600 h-9 !align-middle">3</td>
+                            <td></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-semibold text-slate-600 h-9 !align-middle">4</td>
+                            <td></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-semibold text-slate-600 h-9 !align-middle">5</td>
+                            <td></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
