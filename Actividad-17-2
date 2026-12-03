@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rúbrica de Evaluación STEAM - Sesión 17</title>
+    <!-- Tailwind CSS para estilos modernos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans (títulos) e Inter (lectura limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #e2e8f0;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.45;
+            color: #1e293b;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        h1, h2, h3, th {
+            font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif;
+        }
+
+        /* Hoja A4 en orientación horizontal (Landscape) ideal para rúbricas de 4 niveles */
+        .a4-landscape {
+            width: 297mm;
+            min-height: 210mm;
+            padding: 14mm 15mm 16mm 15mm;
+            margin: 1.5rem auto 2.5rem auto;
+            background: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.15), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+            border-top: 6px solid #0e7490;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #0f172a;
+            border-left: 4px solid #0e7490;
+            padding-left: 0.7rem;
+            padding-top: 0.1rem;
+            padding-bottom: 0.1rem;
+            margin-bottom: 0.65rem;
+            background: linear-gradient(90deg, #f0f9ff 0%, rgba(255, 255, 255, 0) 85%);
+        }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #cbd5e1;
+        }
+
+        .rubric-table th {
+            border: 1px solid #0c3145;
+            padding: 0.55rem 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            vertical-align: middle;
+        }
+
+        .rubric-table td {
+            border: 1px solid #cbd5e1;
+            padding: 0.55rem 0.6rem;
+            vertical-align: top;
+            text-align: justify;
+        }
+
+        .rubric-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 10mm;
+            }
+            body {
+                background: #ffffff;
+                background-image: none;
+            }
+            .a4-landscape {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border-radius: 0;
+                border-top: none;
+            }
+            tr {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="a4-landscape">
+        <!-- Encabezado Institucional -->
+        <header class="text-center pb-3.5 mb-4 border-b-2 border-slate-200">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#0e7490] mb-0.5">
+                Didáctica de las Ciencias Naturales — Sesión 17 (Trabajo Colaborativo)
+            </p>
+            <h1 class="text-lg font-extrabold uppercase tracking-wide text-[#0f3d56]">
+                Rúbrica de Evaluación Formativa (Enfoque STEAM)
+            </h1>
+            <p class="text-xs font-medium text-slate-600 mt-1">
+                Experiencia de Aprendizaje: <em>“¿Por qué el agua de lluvia arrastra la tierra en algunos cerros y en otros no?: Exploramos la erosión del suelo con un simulador de laderas”</em>
+            </p>
+        </header>
+
+        <!-- Datos Generales Compactos -->
+        <section class="mb-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-1 text-xs text-slate-800">
+                <div><span class="font-bold text-slate-900">Institución Educativa:</span> I.E.P. "Cristo Te Ama"</div>
+                <div><span class="font-bold text-slate-900">Grado / Ciclo:</span> 4.° Grado de Primaria (IV Ciclo)</div>
+                <div><span class="font-bold text-slate-900">Áreas STEAM:</span> Ciencia y Tecnología, Matemática y Arte</div>
+                <div class="md:col-span-3 pt-1 border-t border-slate-200/80 mt-1">
+                    <span class="font-bold text-slate-900">Integrantes del Equipo:</span>
+                    Callupe Llallico, Aaron Sixto &bull; Espinoza Soto, Rocio Grace &bull; Inga Moreno, Estefany Yeraldin &bull; Sánchez Verastegui, Ruth Ester
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de Rúbrica -->
+        <section>
+            <h2 class="section-title">Matriz de Valoración por Competencias, Capacidades y Criterios (CNEB)</h2>
+            <div class="rounded-lg overflow-hidden border border-slate-300">
+                <table class="rubric-table text-[11px]">
+                    <thead>
+                        <tr>
+                            <th class="bg-[#0f3d56] text-white text-center w-[20%]">
+                                Criterios de Evaluación<br>
+                                <span class="text-[10px] font-normal text-sky-200">(Área / Competencia / Capacidad)</span>
+                            </th>
+                            <th class="bg-rose-900 text-white text-center w-[20%]">
+                                En Inicio (C)
+                            </th>
+                            <th class="bg-amber-800 text-white text-center w-[20%]">
+                                En Proceso (B)
+                            </th>
+                            <th class="bg-emerald-800 text-white text-center w-[20%]">
+                                Logrado (A)
+                            </th>
+                            <th class="bg-sky-900 text-white text-center w-[20%]">
+                                Destacado (AD)
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Criterio 1: CyT - Problematiza -->
+                        <tr>
+                            <td class="!text-left bg-slate-50/90">
+                                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-100 text-cyan-900 mb-1">S - Ciencia (Indaga)</span>
+                                <div class="font-bold text-[#0f3d56] mb-1">1. Problematiza situaciones para hacer indagación</div>
+                                <p class="text-[10.5px] text-slate-700 leading-snug">
+                                    <strong>Criterio:</strong> Formula hipótesis investigables sobre la relación entre la cobertura vegetal y el arrastre del suelo, fundamentándolas en sus observaciones previas.
+                                </p>
+                            </td>
+                            <td>
+                                Plantea ideas sueltas o preguntas generales sobre la lluvia y la tierra sin identificar variables ni proponer una respuesta anticipada relacionada con la experiencia.
+                            </td>
+                            <td>
+                                Formula una hipótesis sencilla identificando la presencia de plantas, pero no establece con claridad la relación de causa-efecto con la cantidad de tierra arrastrada.
+                            </td>
+                            <td>
+                                Formula una hipótesis investigable que relaciona claramente la cobertura vegetal (variable independiente) con el arrastre de tierra (variable dependiente), fundamentándola en sus observaciones previas.
+                            </td>
+                            <td>
+                                Formula preguntas investigables e hipótesis bien fundamentadas en conocimientos previos y observaciones locales, identificando además las variables intervinientes que deben mantenerse constantes (inclinación, volumen de agua).
+                            </td>
+                        </tr>
+
+                        <!-- Criterio 2: CyT - Genera y registra datos -->
+                        <tr>
+                            <td class="!text-left bg-slate-50/90">
+                                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-100 text-cyan-900 mb-1">S - Ciencia (Indaga)</span>
+                                <div class="font-bold text-[#0f3d56] mb-1">2. Genera y registra datos e información</div>
+                                <p class="text-[10.5px] text-slate-700 leading-snug">
+                                    <strong>Criterio:</strong> Registra datos cualitativos (nivel de turbidez y sedimentos) de las tres muestras de agua en un cuadro comparativo de manera ordenada y precisa.
+                                </p>
+                            </td>
+                            <td>
+                                Realiza observaciones desordenadas de los vasos recolectores sin registrar los cambios de color o sedimentos en el cuadro comparativo de su ficha.
+                            </td>
+                            <td>
+                                Registra datos aislados de turbidez o sedimentos en el cuadro comparativo, pero omite información de alguna de las tres laderas (tierra sola, hojarasca o pasto).
+                            </td>
+                            <td>
+                                Registra de forma ordenada y precisa datos cualitativos (nivel de turbidez y cantidad de sedimentos asentados) de las tres muestras de agua en su cuadro comparativo.
+                            </td>
+                            <td>
+                                Registra con rigor y precisión datos cualitativos detallados de las tres muestras en cuadros comparativos, añadiendo descripciones minuciosas sobre la velocidad de filtración y retención del suelo.
+                            </td>
+                        </tr>
+
+                        <!-- Criterio 3: CyT - Analiza datos -->
+                        <tr>
+                            <td class="!text-left bg-slate-50/90">
+                                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-100 text-cyan-900 mb-1">S - Ciencia (Indaga)</span>
+                                <div class="font-bold text-[#0f3d56] mb-1">3. Analiza datos e información</div>
+                                <p class="text-[10.5px] text-slate-700 leading-snug">
+                                    <strong>Criterio:</strong> Contrasta los datos recolectados en las tres laderas con su hipótesis inicial para elaborar conclusiones basadas en evidencias científicas.
+                                </p>
+                            </td>
+                            <td>
+                                Describe superficialmente lo que observó en los vasos recolectores sin compararlo con su hipótesis inicial ni elaborar una conclusión sobre la erosión.
+                            </td>
+                            <td>
+                                Compara parcialmente los resultados obtenidos en las canaletas con su hipótesis inicial, pero redacta conclusiones incompletas que no se apoyan directamente en las evidencias recogidas.
+                            </td>
+                            <td>
+                                Contrasta los datos de turbidez y sedimentos recolectados en las tres laderas con su hipótesis inicial para validarla o refutarla, elaborando conclusiones coherentes basadas en evidencias científicas.
+                            </td>
+                            <td>
+                                Contrasta sus resultados con su hipótesis inicial e información científica sobre las raíces, explicando con claridad cómo la cobertura vegetal previene la erosión hídrica y proponiendo acciones concretas de reforestación.
+                            </td>
+                        </tr>
+
+                        <!-- Criterio 4: CyT - Diseña y construye soluciones tecnológicas -->
+                        <tr>
+                            <td class="!text-left bg-slate-50/90">
+                                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-100 text-sky-900 mb-1">T/E - Tecnología e Ingeniería</span>
+                                <div class="font-bold text-[#0f3d56] mb-1">4. Implementa y valida soluciones tecnológicas</div>
+                                <p class="text-[10.5px] text-slate-700 leading-snug">
+                                    <strong>Criterio:</strong> Opera el simulador comparativo de tres canaletas manteniendo constantes las variables de inclinación, altura y volumen de riego (500 ml) para validar su funcionamiento.
+                                </p>
+                            </td>
+                            <td>
+                                Manipula el simulador sin verificar la inclinación de las canaletas ni controlar la cantidad o altura del riego, provocando derrames que impiden comparar las muestras.
+                            </td>
+                            <td>
+                                Opera el simulador siguiendo parcialmente el procedimiento, pero presenta variaciones en la altura o velocidad de vertido de los 500 ml de agua entre una canaleta y otra.
+                            </td>
+                            <td>
+                                Opera el simulador comparativo de tres canaletas manteniendo constantes las variables de inclinación, altura y volumen de riego (500 ml), validando su funcionamiento en equipo.
+                            </td>
+                            <td>
+                                Opera el simulador con precisión técnica manteniendo constantes todas las variables controladas, identifica posibles fallas de filtración o derrame y propone mejoras estructurales al prototipo.
+                            </td>
+                        </tr>
+
+                        <!-- Criterio 5: Matemática - Gestión de datos -->
+                        <tr>
+                            <td class="!text-left bg-slate-50/90">
+                                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-100 text-indigo-900 mb-1">M - Matemática (Gestión de datos)</span>
+                                <div class="font-bold text-[#0f3d56] mb-1">5. Representa datos con gráficos estadísticos</div>
+                                <p class="text-[10.5px] text-slate-700 leading-snug">
+                                    <strong>Criterio:</strong> Organiza los volúmenes de agua (en ml) en una tabla de frecuencias y los representa en un gráfico de barras simple respetando ejes, escalas y etiquetas.
+                                </p>
+                            </td>
+                            <td>
+                                Anota cantidades aproximadas de agua recolectada sin organizarlas en una tabla de frecuencias ni construir el gráfico de barras correspondiente.
+                            </td>
+                            <td>
+                                Organiza los volúmenes en mililitros en una tabla, pero elabora un gráfico de barras incompleto o con errores en la escala numérica y etiquetas de las laderas.
+                            </td>
+                            <td>
+                                Organiza con precisión cuantitativa los volúmenes de agua vertida y escurrida (en ml) en una tabla de frecuencias y los representa en un gráfico de barras simple respetando ejes, escalas y etiquetas.
+                            </td>
+                            <td>
+                                Organiza con exactitud los datos cuantitativos en tablas comparativas, construye un gráfico de barras preciso e interpreta las diferencias numéricas de retención de agua entre las tres laderas.
+                            </td>
+                        </tr>
+
+                        <!-- Criterio 6: Arte y Cultura - Crea proyectos -->
+                        <tr>
+                            <td class="!text-left bg-slate-50/90">
+                                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-teal-100 text-teal-900 mb-1">A - Arte (Crea proyectos)</span>
+                                <div class="font-bold text-[#0f3d56] mb-1">6. Aplica procesos creativos y comunica</div>
+                                <p class="text-[10.5px] text-slate-700 leading-snug">
+                                    <strong>Criterio:</strong> Representa mediante ilustraciones científicas las muestras de suelo y diseña un cartel preventivo con elementos visuales claros y mensajes coherentes.
+                                </p>
+                            </td>
+                            <td>
+                                Realiza trazos básicos de los vasos o del suelo sin diferenciar la turbidez ni elaborar el cartel preventivo sobre el cuidado de las áreas verdes.
+                            </td>
+                            <td>
+                                Dibuja las muestras de agua con poca diferenciación visual o diseña un cartel preventivo cuyo mensaje aún no se vincula claramente con los resultados de su experimento.
+                            </td>
+                            <td>
+                                Representa mediante ilustraciones científicas comparativas el color, turbidez y sedimentos de las tres muestras y diseña un cartel preventivo con elementos visuales claros y mensajes coherentes con sus hallazgos.
+                            </td>
+                            <td>
+                                Elabora ilustraciones científicas detalladas y secuenciales de los cambios observados, y diseña un cartel preventivo creativo, expresivo y persuasivo que comunica eficazmente la importancia de reforestar las laderas.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Pie de página / Escala de calificación CNEB -->
+        <footer class="mt-3 pt-2 border-t border-slate-200 flex flex-wrap justify-between items-center text-[10px] text-slate-600">
+            <div>
+                <strong>Escala de Calificación Nacional (CNEB - MINEDU):</strong>
+                <span class="font-bold text-sky-900">AD</span> Logro Destacado &bull;
+                <span class="font-bold text-emerald-800">A</span> Logro Esperado &bull;
+                <span class="font-bold text-amber-800">B</span> En Proceso &bull;
+                <span class="font-bold text-rose-900">C</span> En Inicio
+            </div>
+            <div class="font-medium text-slate-500">
+                Curso: Didáctica de las Ciencias Naturales — UTP
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
